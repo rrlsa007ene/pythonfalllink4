@@ -11,7 +11,7 @@ class Pilot:
         self.armor_level = 0
 
 def update_level(player):
-    if player.xp >= 200:
+    if player.xp >= 350:
         player.level = 3
     elif player.xp >= 50:
         player.level = 2
@@ -34,7 +34,6 @@ def combat(player, enemy, enemy_health, damage_range):
         action = input("\nEnter your action: ")
 
         if action == "1":
-            turn += 1
             player_dmg = random.randint(max(1, player.weapon_damage - 10), player.weapon_damage + 10)
 
             critical_chance = random.randint(1, 100)
@@ -53,7 +52,6 @@ def combat(player, enemy, enemy_health, damage_range):
                 print("DMG RECEIVED:", enemy_damage)
 
         elif action == "2":
-            turn +=1
             old_health = player.health
             player.health = min(player.health + 10, player.max_health)
             healed = player.health - old_health
@@ -134,7 +132,6 @@ def combat(player, enemy, enemy_health, damage_range):
         else:
             print("Invalid action. Try again!")
             continue
-
         #enemy 3 reaper heavy attack new
         turn+=1
         if (enemy == "Reaper" and 0 < enemy_health and turn > 0 and player.health > 0 and turn % 3 == 0):
@@ -261,13 +258,13 @@ while choice != "4":
         difficulty_choice = input("Enter difficulty: ").lower()
         if difficulty_choice in ["1", "easy"]:
             difficulty = "EASY MODE"
-
+            break
         elif difficulty_choice in ["2", "medium"]:
             difficulty = "MEDIUM MODE"
-
+            break
         elif difficulty_choice in ["3", "hard"]:
             difficulty = "HARD MODE"
-
+            break
         else:
             print("Invalid difficulty!")
 
