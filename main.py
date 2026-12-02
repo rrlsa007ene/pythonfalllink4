@@ -255,19 +255,20 @@ while choice != "4":
         print("2. MEDIUM")
         print("3. HARD")
 
-        difficulty_choice = input("Enter difficulty: ").lower()
-        if difficulty_choice in ["1", "easy"]:
-            difficulty = "EASY MODE"
-            break
-        elif difficulty_choice in ["2", "medium"]:
-            difficulty = "MEDIUM MODE"
-            break
-        elif difficulty_choice in ["3", "hard"]:
-            difficulty = "HARD MODE"
-            break
-        else:
-            print("Invalid difficulty!")
+        while True:
+            difficulty_choice = input("Enter difficulty: ").lower()
 
+            if difficulty_choice in ["1", "easy"]:
+                difficulty = "EASY MODE"
+                break
+            elif difficulty_choice in ["2", "medium"]:
+                difficulty = "MEDIUM MODE"
+                break
+            elif difficulty_choice in ["3", "hard"]:
+                difficulty = "HARD MODE"
+                break
+            else:
+                print("Invalid difficulty!")
 
         print("\nPILOT:", player.name)
         print("DIFFICULTY:", difficulty)
